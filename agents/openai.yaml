@@ -1,6 +1,6 @@
 interface:
   display_name: "Zoho Mail Triage"
-  short_description: "Zoho mail ve eşleşen Shopify işlemlerini yönet"
-  default_prompt: "$zoho-mail-triage ile seçili profilde bugünün okunmamış maillerini tara, sınıflandır ve göndermeden Zoho taslaklarını hazırla; Shopify'a yazma."
+  short_description: "Zoho MCP ve Shopify CLI ile mail işleme"
+  default_prompt: "$zoho-mail-triage ile seçili profilde bugünün okunmamış maillerini tara, sınıflandır ve cevap önerilerini göndermeden onayıma sun; Shopify'a yazma."
 policy:
   allow_implicit_invocation: false

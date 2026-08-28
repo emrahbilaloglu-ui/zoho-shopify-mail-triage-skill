@@ -54,7 +54,7 @@ When sources disagree or do not establish the answer, escalate instead of guessi
 
 ## Duplicate and failure handling
 
-- Inspect thread, Drafts, and Sent before drafting/sending.
-- Inspect resulting state before retrying an uncertain UI action; never click Send twice.
-- Stop and report an item when required data or UI state cannot be verified.
-- A visible draft is not proof of sending; verify Sent when sending was authorized.
+- Inspect the thread and Sent before proposing/sending, and check the current Codex review queue for duplicates.
+- Re-read resulting state before retrying an uncertain MCP action; never send twice.
+- Stop and report an item when required data or MCP state cannot be verified.
+- A Codex reply proposal is not a Zoho Draft or proof of sending; verify Sent when sending was authorized.

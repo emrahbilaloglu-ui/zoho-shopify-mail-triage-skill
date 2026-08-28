@@ -43,7 +43,7 @@ def main() -> int:
         print(
             f"- {profile['id']}: {profile['zoho']['mailbox']}{alias_text}"
             f" -> {profile['shopify']['store_domain']}"
-            f" ({profile['shopify']['connection_mode']})"
+            f" (zoho=mcp:{profile['zoho']['mcp_server']}, shopify=cli)"
         )
     return 0
 

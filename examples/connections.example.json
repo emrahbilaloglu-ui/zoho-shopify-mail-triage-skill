@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "profiles": [
     {
       "id": "example-store",
@@ -9,13 +9,17 @@
           "help@example.com"
         ],
         "data_center": "eu",
-        "connection_mode": "browser",
-        "browser": "Opera"
+        "connection_mode": "mcp",
+        "mcp_server": "zoho-mail-example"
       },
       "shopify": {
         "store_domain": "example-store.myshopify.com",
-        "connection_mode": "browser",
-        "browser": "Opera"
+        "connection_mode": "cli",
+        "required_scopes": [
+          "read_orders",
+          "read_customers",
+          "read_products"
+        ]
       },
       "policy_path": "policies/example.md"
     }
