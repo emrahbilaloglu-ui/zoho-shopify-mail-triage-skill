@@ -20,6 +20,10 @@ class ZohoMcpSetupTests(unittest.TestCase):
         value = "https://mcp.zoho.eu/server/example?apikey=redacted"
         self.assertEqual(validate_mcp_url(value), value)
 
+    def test_accepts_official_root_url_with_private_query(self) -> None:
+        value = "https://mcp.zoho.eu/?apikey=redacted"
+        self.assertEqual(validate_mcp_url(value), value)
+
     def test_rejects_non_zoho_host(self) -> None:
         with self.assertRaisesRegex(ValueError, "official Zoho"):
             validate_mcp_url("https://example.com/server/example")
@@ -27,6 +31,10 @@ class ZohoMcpSetupTests(unittest.TestCase):
     def test_rejects_http(self) -> None:
         with self.assertRaisesRegex(ValueError, "HTTPS"):
             validate_mcp_url("http://mcp.zoho.eu/server/example")
+
+    def test_rejects_non_standard_port(self) -> None:
+        with self.assertRaisesRegex(ValueError, "standard HTTPS"):
+            validate_mcp_url("https://mcp.zoho.eu:8443/server/example")
 
 
 class ShopifySetupTests(unittest.TestCase):

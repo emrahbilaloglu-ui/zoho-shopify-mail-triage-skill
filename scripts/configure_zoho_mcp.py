@@ -36,9 +36,11 @@ def validate_mcp_url(value: str) -> str:
         raise ValueError(
             "Zoho MCP URL host does not match an official Zoho MCP data-center host"
         )
+    if parsed.port not in (None, 443):
+        raise ValueError("Zoho MCP URL must use the standard HTTPS port")
     if parsed.username or parsed.password:
         raise ValueError("Zoho MCP URL must not contain URL user-info")
-    if not parsed.path or parsed.path == "/":
+    if (not parsed.path or parsed.path == "/") and not parsed.query:
         raise ValueError("Zoho MCP URL appears incomplete")
     if parsed.fragment:
         raise ValueError("Zoho MCP URL must not contain a fragment")
