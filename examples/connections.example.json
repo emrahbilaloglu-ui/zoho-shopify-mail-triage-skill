@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "example-store",
+      "zoho": {
+        "mailbox": "support@example.com",
+        "aliases": [
+          "help@example.com"
+        ],
+        "data_center": "eu",
+        "connection_mode": "browser",
+        "browser": "Opera"
+      },
+      "shopify": {
+        "store_domain": "example-store.myshopify.com",
+        "connection_mode": "browser",
+        "browser": "Opera"
+      },
+      "policy_path": "policies/example.md"
+    }
+  ]
+}
